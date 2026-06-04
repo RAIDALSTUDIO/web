@@ -1,0 +1,3 @@
+pages/
+    servicios.html
+    acerca.html

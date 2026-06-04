@@ -1,0 +1,475 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* HEADER */
+.header {
+    background: #1f5b78;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.header nav a {
+    margin: 0 15px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.header nav a:hover {
+    border-bottom: 2px solid white;
+}
+
+/* FRANJAS */
+.franjas .rojo { height: 15px; background: #e85d3b; }
+.franjas .amarillo { height: 15px; background: #f2c200; }
+.franjas .azul { height: 15px; background: #9fc1c1; }
+
+/* FONDO */
+.contenido {
+    background: url('../fondo.jpg');
+    background-size: cover;
+    padding: 80px 20px;
+}
+
+/* BLOQUES */
+.bloque {
+    max-width: 800px;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 40px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* COLORES */
+.azul { background: #1f5b78; color: white; }
+.naranja { background: #e85d3b; color: white; }
+.amarillo { background: #f2c200; }
+.celeste { background: #9fc1c1; }
+
+/* POSICIONES */
+.derecha {
+    margin-left: auto;
+}
+
+.izquierda {
+    margin-right: auto;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #eee;
+}
+.footer-minimal {
+    background: #244a6a;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 14px;
+}
+
+.footer-minimal p {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #f2a65a;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+
+/* Contenedor general para que cada sección ocupe buen espacio */
+.seccion-servicio {
+    display: flex;
+    padding: 60px 5%;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80vh; /* Para que cada franja tenga presencia */
+    gap: 40px;
+}
+
+.info-servicio {
+    flex: 1;
+}
+
+.info-servicio h2 {
+    font-size: 44px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+.info-servicio p {
+    font-size: 22px;   /* <--- Súbelo hasta que te guste cómo se lee */
+    line-height: 1.5;  /* Esto separa un poco las líneas para que sea más cómodo leer */
+    margin-top: 10px;  /* Separa un poco el párrafo del título */
+    
+}
+
+/* Estilos para los espacios reservados */
+.espacio-video, .espacio-imagen {
+    background: white;
+    border-radius: 20px;
+    min-height: 150px;
+}
+
+/* Grillas específicas según tu diseño */
+
+/* 1. Audiovisual: 3 columnas iguales */
+/* Ajustamos la proporción de los videos */
+.tres-columnas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 2; /* Aumentamos este número (antes era 1.5) para que gane espacio frente al texto */
+}
+
+.espacio-video {
+    background: white;
+    border-radius: 20px;
+    min-height: 700px; /* <--- Aumenta este número para que sean más altos */
+    display: flex;
+    overflow: hidden;
+}
+
+/* 2. Gráfico: Estilo collage */
+.collage-grafico {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 15px;
+    flex: 1.5;
+}
+.largo { grid-column: span 2; }
+.alto { grid-row: span 5; }
+
+/* 3. Modelado 3D: 5 bloques en disposición 2 arriba, 3 abajo */
+.cinco-fotos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    flex: 1.5;
+}
+/* Ajuste manual para que se vea como tu dibujo */
+.cinco-fotos .espacio-imagen:nth-child(-n+2) { grid-column: span 3; height: 350px; }
+.cinco-fotos .espacio-imagen:nth-child(n+3) { grid-column: span 2; height: 280px; }
+
+/* Adaptación para móviles */
+@media (max-width: 900px) {
+    .seccion-servicio {
+        flex-direction: column;
+        text-align: center;
+    }
+    .grid-media {
+        width: 100%;
+    }
+}
+.espacio-imagen {
+    background: white;
+    border-radius: 20px;
+    min-height: 200px; /* Le damos una altura mínima para que no desaparezca */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.img-servicios {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto hace que la imagen llene el recuadro sin deformarse */
+}
+.video-estudio {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto hace que el video llene todo el recuadro blanco */
+    display: block;
+}
+
+.acerca-main {
+    /* Los dos puntos (../) son obligatorios porque tu CSS está dentro de una carpeta */
+    background-image: url('../fondo.jpg'); 
+    background-size: cover;      /* Hace que la imagen cubra toda la pantalla */
+    background-position: center; /* Centra los patrones */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* El fondo se queda quieto si bajas la página */
+    
+    /* Estos ya los tenías para centrar el contenido naranja */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 60px 20px;
+
+}
+
+.acerca-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1100px;
+    align-items: flex-start;
+}
+
+/* Tarjeta Naranja */
+.perfil-card {
+    background-color: #e96b48; /* Naranja Raidal */
+    border-radius: 40px;
+    padding: 60px 40px 40px 40px;
+    position: relative;
+    flex: 2;
+    color: white;
+}
+
+/* La foto circular */
+.foto-perfil {
+    width: 160px;
+    height: 160px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: -80px; /* La sube para que se salga de la caja */
+    left: 40px;
+    border: 8px solid #e96b48; /* Borde del mismo color naranja */
+    overflow: hidden;
+}
+
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.perfil-texto p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-top: 40px; /* Espacio para que el texto no quede bajo la foto */
+}
+
+/* Formulario */
+.contacto-card {
+    background-color: #e96b48;
+    border-radius: 30px;
+    padding: 30px;
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.titulo-contacto {
+    background-color: white;
+    color: #e96b48;
+    display: inline-block;
+    padding: 5px 25px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.grupo-input {
+    text-align: left;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.grupo-input label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.grupo-input input, .grupo-input textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.boton-enviar {
+    background-color: #f1d023; /* Amarillo Raidal */
+    border: none;
+    padding: 10px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+/* ========================= */
+/* 📱 TABLET (768px) */
+/* ========================= */
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .bloque {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .derecha,
+    .izquierda {
+        align-self: center;
+    }
+
+    /* SERVICIOS */
+    .grid-media {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ACERCA DE */
+    .acerca-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .perfil-card,
+    .contacto-card {
+        width: 100%;
+    }
+}
+
+
+/* ========================= */
+/* 📱 CELULAR (480px) */
+/* ========================= */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    nav a {
+        display: block;
+        margin: 8px 0;
+    }
+
+    .bloque {
+        padding: 15px;
+    }
+
+    .footer-minimal {
+        text-align: center;
+    }
+
+    iframe {
+        height: 600px;
+    }
+}
+/* Banner */
+.banner-bienvenida{
+    background: #f5f5f5;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.banner-bienvenida h2{
+    margin: 0;
+    color: #1f5d7a;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+/* Líneas decorativas */
+.linea-roja{
+    height: 10px;
+    background: #ef6433;
+}
+
+.linea-amarilla{
+    height: 10px;
+    background: #f2c500;
+}
+
+.linea-verde{
+    height: 10px;
+    background: #b7d8d8;
+}
+/* Banner principal */
+.banner-bienvenida{
+    background-color: #f5f5f5;
+    overflow: hidden;
+    padding: 18px 0;
+    white-space: nowrap;
+}
+
+/* Texto animado */
+.contenedor-texto{
+    display: inline-block;
+    animation: moverTexto 12s linear infinite;
+}
+
+.contenedor-texto h2{
+    margin: 0;
+    color: #1f5d7a;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+/* Animación */
+@keyframes moverTexto{
+    from{
+        transform: translateX(100vw);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
+
+/* Líneas decorativas */
+.linea-roja{
+    height: 10px;
+    background: #ef6433;
+}
+
+.linea-amarilla{
+    height: 10px;
+    background: #f2c500;
+}
+
+.linea-verde{
+    height: 10px;
+    background: #b7d8d8;
+}
